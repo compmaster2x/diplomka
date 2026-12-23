@@ -20,7 +20,8 @@ namespace {
 
 OledMenu::OledMenu()
     : _display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, -1),
-      _selectedItem(0) {
+      _selectedItem(0),
+      _itemScreenOpen(false) {
 }
 
 bool OledMenu::begin() {
@@ -59,6 +60,69 @@ void OledMenu::drawMenu() {
         _display.setCursor(2, y);
         _display.println(menuItems[i]);
     }
+
+    _display.display();
+}
+
+void OledMenu::toggleDisplay() {
+    static bool displayEnabled = true;
+
+    displayEnabled = !displayEnabled;
+
+    if (displayEnabled) {
+        _display.ssd1306_command(SSD1306_DISPLAYON);
+        drawMenu();
+    } else {
+        _display.ssd1306_command(SSD1306_DISPLAYOFF);
+    }
+}
+
+void OledMenu::moveSelectionDown() {
+    _selectedItem++;
+
+    if (_selectedItem >= MENU_ITEM_COUNT) {
+        _selectedItem = 0;
+    }
+
+    drawMenu();
+}
+
+void OledMenu::moveSelectionUp() {
+    if (_selectedItem == 0) {
+        _selectedItem = MENU_ITEM_COUNT - 1;
+    } else {
+        _selectedItem--;
+    }
+
+    drawMenu();
+}
+
+void OledMenu::selectItem() {
+    if (_itemScreenOpen) {
+        _itemScreenOpen = false;
+        drawMenu();
+    } else {
+        _itemScreenOpen = true;
+        drawSelectedItem();
+    }
+}
+
+void OledMenu::drawSelectedItem() {
+    _display.clearDisplay();
+
+    _display.setTextSize(1);
+    _display.setTextColor(SSD1306_WHITE);
+
+    _display.setCursor(0, 0);
+    _display.println("Selected item:");
+
+    _display.drawLine(0, 10, 127, 10, SSD1306_WHITE);
+
+    _display.setCursor(0, 25);
+    _display.println(menuItems[_selectedItem]);
+
+    _display.setCursor(0, 52);
+    _display.println("SELECT: BACK");
 
     _display.display();
 }

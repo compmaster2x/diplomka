@@ -7,12 +7,17 @@
 class OledMenu {
 public:
     OledMenu();
-
+    void toggleDisplay();
+    void moveSelectionDown();
+    void moveSelectionUp();
+    void selectItem();
     bool begin();
 
 private:
     Adafruit_SSD1306 _display;
     uint8_t _selectedItem;
+    bool _itemScreenOpen;
 
+    void drawSelectedItem();
     void drawMenu();
 };
