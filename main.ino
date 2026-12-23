@@ -9,6 +9,7 @@ Button displayButton(2);
 Button downButton(3);
 Button upButton(4);
 Button selectButton(5);
+Button backButton(6);
 
 void setup() {
   Serial.begin(115200);
@@ -16,6 +17,7 @@ void setup() {
   controller.begin();
   upButton.begin();
   selectButton.begin();
+  backButton.begin();
   if (!oledMenu.begin()) {
     Serial.println("OLED initialization failed!");
   }
@@ -40,5 +42,9 @@ void loop() {
 
   if (selectButton.wasPressed()) {
     oledMenu.selectItem();
+  }
+
+  if (backButton.wasPressed()) {
+    oledMenu.goBack();
   }
 }

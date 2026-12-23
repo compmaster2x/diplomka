@@ -78,6 +78,10 @@ void OledMenu::toggleDisplay() {
 }
 
 void OledMenu::moveSelectionDown() {
+    if (_itemScreenOpen) {
+        return;
+    }
+
     _selectedItem++;
 
     if (_selectedItem >= MENU_ITEM_COUNT) {
@@ -88,6 +92,10 @@ void OledMenu::moveSelectionDown() {
 }
 
 void OledMenu::moveSelectionUp() {
+    if (_itemScreenOpen) {
+        return;
+    }
+
     if (_selectedItem == 0) {
         _selectedItem = MENU_ITEM_COUNT - 1;
     } else {
@@ -99,12 +107,11 @@ void OledMenu::moveSelectionUp() {
 
 void OledMenu::selectItem() {
     if (_itemScreenOpen) {
-        _itemScreenOpen = false;
-        drawMenu();
-    } else {
-        _itemScreenOpen = true;
-        drawSelectedItem();
+        return;
     }
+
+    _itemScreenOpen = true;
+    drawSelectedItem();
 }
 
 void OledMenu::drawSelectedItem() {
@@ -125,4 +132,13 @@ void OledMenu::drawSelectedItem() {
     _display.println("SELECT: BACK");
 
     _display.display();
+}
+
+void OledMenu::goBack() {
+    if (!_itemScreenOpen) {
+        return;
+    }
+
+    _itemScreenOpen = false;
+    drawMenu();
 }

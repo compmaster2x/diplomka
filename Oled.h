@@ -11,6 +11,7 @@ public:
     void moveSelectionDown();
     void moveSelectionUp();
     void selectItem();
+    void goBack();
     bool begin();
 
 private:
