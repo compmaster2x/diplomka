@@ -17,6 +17,9 @@ private:
     int _servoPin;
 
     Servo _servo;
+
+    float _currentAngle;
+    unsigned long _lastUpdateTime;
 };
 
 #endif
